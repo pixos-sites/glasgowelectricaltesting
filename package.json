@@ -16,7 +16,9 @@
     "build:polbuilt": "VITE_WORKFLOW_MODE=figma-led VITE_FIGMA_PROJECT=polbuilt vite build",
     "dev:catalogue": "VITE_WORKFLOW_MODE=catalogue vite",
     "dev:precisionheatplumbing": "VITE_PRESET=precisionheatplumbing vite",
-    "build:precisionheatplumbing": "VITE_PRESET=precisionheatplumbing vite build"
+    "build:precisionheatplumbing": "VITE_PRESET=precisionheatplumbing vite build",
+    "dev:glasgowelectricaltesting": "VITE_PRESET=glasgowelectricaltesting vite --port 5174",
+    "build:glasgowelectricaltesting": "VITE_PRESET=glasgowelectricaltesting vite build"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

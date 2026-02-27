@@ -212,21 +212,23 @@ export function ContactForm({ preset }: ContactFormProps) {
               ) : null}
             </div>
 
-            <div className="mt-8 pt-8 border-t border-border">
-              <div className="flex flex-wrap gap-4">
-                {preset.contactForm.trustBadges.map((badge) => (
-                  <div
-                    key={badge}
-                    className="flex items-center gap-2 bg-white rounded-lg px-4 py-2.5 border border-border"
-                  >
-                    <CheckCircle2 className="w-4 h-4" style={{ color: "var(--brand-accent-ink)" }} />
-                    <span className="text-[#1A1A1A]" style={{ fontSize: "0.8125rem", fontWeight: 500 }}>
-                      {badge}
-                    </span>
-                  </div>
-                ))}
+            {preset.contactForm.trustBadges.length > 0 && (
+              <div className="mt-8 pt-8 border-t border-border">
+                <div className="flex flex-wrap gap-4">
+                  {preset.contactForm.trustBadges.map((badge) => (
+                    <div
+                      key={badge}
+                      className="flex items-center gap-2 bg-white rounded-lg px-4 py-2.5 border border-border"
+                    >
+                      <CheckCircle2 className="w-4 h-4" style={{ color: "var(--brand-accent-ink)" }} />
+                      <span className="text-[#1A1A1A]" style={{ fontSize: "0.8125rem", fontWeight: 500 }}>
+                        {badge}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <div className="lg:col-span-3 space-y-6">

@@ -105,9 +105,41 @@ No dedicated folder yet. Use builders fallback:
 ## Adding New Images
 
 1. Add files to the correct trade folder under `public/images/<trade>/`
-2. Update the table above with the new path
-3. Preferred format: JPG or WebP
-4. Recommended sizes: Hero 1920×1080 · Gallery 1080×1080
+2. **Compress before committing** — see Image Optimisation below
+3. Update the table above with the new path
+4. Preferred format: JPG or WebP
+5. Recommended sizes after compression: Hero 1920px wide · Gallery 1200px wide
+
+## Image Optimisation
+
+Stock images from Freepik (and most other sources) are 4–15MB each. **Always compress before use.**
+
+Use `sips` — it's built into macOS, no extra tools needed.
+
+### Hero images (1920px wide, 75% quality)
+```bash
+sips -Z 1920 -s format jpeg -s formatOptions 75 /path/to/image.jpg
+```
+
+### Service / gallery / portfolio images (1200px wide, 75% quality)
+```bash
+sips -Z 1200 -s format jpeg -s formatOptions 75 /path/to/image.jpg
+```
+
+### Compress a whole client folder in one go
+```bash
+# Hero first
+sips -Z 1920 -s format jpeg -s formatOptions 75 /path/to/hero.jpg
+
+# Everything else
+for f in /path/to/folder/*.jpg; do
+  sips -Z 1200 -s format jpeg -s formatOptions 75 "$f"
+done
+```
+
+Typical result: 8MB → 250KB per image (97% reduction). Total folder goes from ~90MB to ~3MB.
+
+> **Rule:** If a client drops images into the folder and they are over 500KB each, compress them before wiring up the preset.
 
 ## Logo Files
 

@@ -160,7 +160,7 @@ AI edits only the named client's files. Rebuilds and confirms build passes.
 
 ## Stage 6 — Client Converts
 
-- [ ] Collect real photos → add to `public/images/<trade>/` (for next sites too)
+- [ ] Collect real photos → compress with `sips` → add to `public/images/<trade>/` (see `docs/IMAGES.md`)
 - [ ] Replace all `// PLACEHOLDER` content
 - [ ] Final build + deploy
 - [ ] Add their real domain in Vercel project settings
@@ -183,6 +183,7 @@ If no response after 3-4 weeks:
 1. Pick the best build route — explain the choice before building.
 2. Never edit another client's files. One client per session.
 3. Never use Unsplash URLs — always use local image bank (`docs/IMAGES.md`).
+3a. If a client drops raw images (e.g. from Freepik), compress with `sips` before wiring up the preset. Images over 500KB each must be compressed. See `docs/IMAGES.md` for the exact commands.
 4. Never guess phone, email, or business name — mark as `// PLACEHOLDER`.
 5. Always confirm build passes before reporting done.
 6. Save brief to `clients/<clientid>/BRIEF.md`.
